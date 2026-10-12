@@ -1,0 +1,17 @@
+{
+  "description": "root-polkit: refuse pkexec and run0 in sessions where the user has not turned root-polkit on",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/skills/root-polkit/scripts/gate.sh\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
