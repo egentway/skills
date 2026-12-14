@@ -19,19 +19,23 @@ Classify the existing docs by purpose and check their claims.
    embedded in root instructions. Follow existing indexes and entry points rather
    than browsing unrelated material. Respect confidentiality and generated docs.
 
-2. Classify content—not only filenames—as current application guidance, design
-   rationale/proposal/progress, reference evidence, or irrelevant historical
-   material. Identify mixed documents, duplicated owners, missing current topics,
-   broken links, and old behavior presented as current.
+2. Identify current guidance, decisions, open proposals, plans, reference
+   evidence and historical material within each document. Inventory existing
+   ADR logs, IDs, formats, link conventions and supersession chains. Identify
+   mixed documents, duplicated owners, missing current topics, broken links
+   and old behavior presented as current.
 
 3. Check current claims against source, public contracts, tests, configuration,
-   and actual runtime entry points. Recover design progress from evidence. A file
-   named "proposal" can contain the only useful description of an implemented
-   API; a document saying "current" may refer to a pinned historical baseline.
+   and actual runtime entry points. Recover progress from implementation and
+   verification evidence. Look separately for recorded decisions and their
+   sources. A legacy TODO may be an unreviewed draft or an accepted decision
+   awaiting work. Even DONE cannot establish acceptance. A file named "proposal"
+   can contain the only useful description of an implemented API. A document
+   saying "current" may refer to a pinned historical baseline.
 
 4. Recover original dates where available. Distinguish first-known Git addition
-   from authorship time and snapshot revision; a document edited over months is
-   not wholly authored at its filename timestamp.
+   from authorship time, decision date and snapshot revision. A document edited
+   over months can span several decisions.
 
 ## Propose
 
@@ -45,8 +49,9 @@ Present the cut before reorganizing.
 
 Use `docs/agents/current/`, `docs/agents/design/`, and `docs/agents/reference/`,
 each with an index. Design and reference have separate `archived/` indexes.
-`docs/` is the umbrella for all docs; leave unrelated human, operator, or
-generated documentation in its appropriate purpose area.
+Link established ADR logs in place from the design index. Include any proposed
+relocation or conversion and its impact on existing tools and links in the map.
+Leave unrelated human, operator, or generated documentation in its purpose area.
 
 Do not silently narrow the migration to easy renames or add unrelated code
 cleanup.
@@ -71,22 +76,27 @@ that it is not implemented. Keep scope and policy distinct from runtime guarante
 
 ## Preserve
 
-Move design and evidence records honestly.
+Preserve decisions, implementation history and evidence.
 
 - **Input:** the approved map; the design and reference records it covers.
-- **Output:** timestamped, labelled design records and preserved reference
-  evidence, with historical bodies intact.
+- **Output:** indexed decisions, proposals, plans and references with historical
+  bodies intact and gaps in the evidence identified.
 
 Rules for moving records:
 
-- Move design records to UTC timestamped filenames and assign evidenced
-  TODO/DOING/DONE labels to their agreed scope. Keep labels in headings/indexes,
-  not filenames. Separate a completed prerequisite from the proposed feature.
+- Preserve existing ADR formats, IDs, dates, status vocabulary and links unless
+  the approved map explicitly changes them. Explain local equivalents in the
+  index where useful (e.g. `pending` for `proposed`, `refused` for `rejected`).
+  Keep withdrawal distinct from rejection. Leave unknown decisions unresolved.
+  For a mixed document, link to the relevant sections or extract individual
+  decisions with provenance.
+- Use UTC timestamped filenames for designs newly brought into this convention.
+  Keep decision status separate from any evidenced TODO/DOING/DONE progress.
+  Separate a completed prerequisite from the proposed feature.
 - Identify implemented and remaining portions of a DOING record. Name excluded
   future scope on a DONE record. Unknown implementation is not proof of completion.
-- Retain useful rationale even after a design is DONE. Archive by relevance, not
-  by age, filename, or completion alone. Keep rejected/abandoned records honest
-  rather than marking them DONE.
+- Retain useful rationale even after a design is DONE. Archive by relevance.
+  Preserve historical progress independently of rejection or supersession.
 - Keep source studies and experiments under `docs/agents/reference/`. Preserve
   revision pins, evidence ledgers, conditions, negative-finding scope, and limits
   of claims. Do not convert source analysis into a claim of service execution.
@@ -108,11 +118,14 @@ Install the package, then connect and remove the old path.
    guide, not duplicated in `AGENTS.md`. Retain unrelated instructions outside the
    managed section. Project-specific indexes own topic catalogs.
 
-2. Repair incoming and outgoing links and source references after moves. Preserve
+2. Repair incoming and outgoing links and source references after moves. For
+   legacy project-root links without a leading `/`, confirm the intended target
+   before adding the slash. Preserve valid file-relative links and
    pinned historical source identities instead of "fixing" them to today's
    symbols.
 
-3. Update index statuses to match headings.
+3. Check index entries against each record's own format. Show which decisions
+   govern, which remain open and which plans carry implementation progress.
 
 4. Remove obsolete navigation, duplicate current guides, and empty old directories
    once their content is accounted for; do not leave forwarding stubs or delete
@@ -128,8 +141,8 @@ Verify the migration as a reader.
   further work.
 
 1. Check all local links, current source paths/symbols and commands, topic
-   reachability, status/filename agreement, installed-package completeness, and
-   the root marker boundary.
+   reachability, filename conventions, ADR identifiers and replacement links,
+   installed-package completeness and the root marker boundary.
 
 2. Check repeat installation: no duplicate block or changes to unrelated root
    content.
@@ -139,8 +152,9 @@ Verify the migration as a reader.
 
 4. **Check discovery**: locate a real state change or equivalent application
    operation, a side effect or integration boundary, and a configuration/UI change
-   where those concepts exist. Separately ask which design is implemented, what is
-   outstanding, and why an archive is not a to-do list.
+   where those concepts exist. Verify that a reader can distinguish pending
+   proposals from accepted but unfinished work and trace a replaced decision
+   to its successor where applicable.
 
 5. Report the resulting entry points, preservation checks, concrete verification,
    and lessons.

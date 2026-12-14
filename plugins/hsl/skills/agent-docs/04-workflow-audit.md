@@ -86,20 +86,25 @@ the conflict; do not silently change either side to make the audit pass.
 
 ### Designs against agreed scope and later decisions
 
-Compare each record's heading and index status with its named agreed scope,
-implementation evidence, and later decisions. Read the acceptance sequence too:
-its assumed producer, API, or lifecycle may have disappeared even when the broad
-idea remains relevant.
+Compare index entries with each record using the project's own format. Check
+decision status, implementation progress and archive relevance independently.
 
-- Separate completed prerequisites from partial implementation of the proposal.
+- Trace acceptance or rejection to the recorded decision source. Flag unclear
+  authority, missing rationale and overlooked consequences. Respect existing ADR
+  formats and allow equivalent headings.
+- Check that only accepted replacements displace earlier decisions. Follow
+  links in both directions or through the project's decision log.
+- Compare any progress label with its named scope and verification evidence.
+  Separate completed prerequisites from partial implementation of the proposal.
 - Separate historical completion from present relevance. Removal of a completed
   feature does not retroactively mean it was never implemented.
 - Ensure supersession notes cover every affected boundary, not only the most
   recent change's headline. Identify which examples are historical and link the
   governing decision and maintained current guide.
-- When later decisions invalidate a proposal's acceptance sequence, record the
-  unresolved scope explicitly. Do not invent a replacement design or treat a
-  TODO label as permission to restore removed behavior.
+- Trace a proposal's acceptance tests against the producer, API or lifecycle
+  they assume. If later changes invalidate those checks, identify unresolved
+  scope. Do not invent a replacement design or treat a TODO label as permission
+  to restore removed behavior.
 
 Preserve original decision bodies and provenance. Use clearly identified later
 notes for corrections. An explicitly historical API in a well-framed archive is
@@ -132,9 +137,9 @@ Exercise discovery as an agent.
 **Check discovery** with concrete scenarios from this application that cover the
 audited boundaries: an ordinary behavior change, a dependency/integration change,
 and a configuration or UI change where those concepts exist, each with its
-invariants and focused verification; then a governing decision, outstanding
-proposal scope, and reference evidence, explaining why archived work is not an
-active backlog.
+invariants and focused verification. Then find a governing decision, distinguish
+open proposals from accepted but unfinished scope and locate reference evidence
+where available. Explain why archived work is not an active backlog.
 
 A fresh-context reviewer can help; a deterministic link scan cannot establish this
 by itself. Count explicit code-formatted index instructions as navigation, not
@@ -226,7 +231,7 @@ After authorized repairs, or on the unchanged tree for a report-only audit:
    Distinguish current source references from pinned historical and proposed
    paths; do not "repair" the latter into unrelated current files.
 
-2. Check index reachability, title/index status agreement, command targets, and
+2. Check index reachability, record/index agreement, command targets, and
    the reader scenarios from Exercise. Validate command syntax/collection where
    appropriate; distinguish collection from passing tests, source inspection from
    execution, and synthetic checks from live behavior. Do not run a full

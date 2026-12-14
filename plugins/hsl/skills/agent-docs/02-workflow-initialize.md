@@ -45,10 +45,11 @@ Create the purpose layout with only what exists.
    guide should identify edit owners, main flow, important contracts, and scoped
    verification, with direct source links rather than implementation dumps.
 
-4. Have the design and reference indexes explain their purpose and link their
-   archives separately. Design records, if any, have an evidenced TODO/DOING/DONE
-   scope and UTC `yyyymmdd-hhmm-title.md` filename. Reference evidence has no
-   implementation status.
+4. Explain each index's purpose and link its archive separately. In the design
+   index, distinguish ADRs, open proposals and plans. Show decision status
+   separately from any scoped progress. Use the consultation guide's ADR
+   template and UTC filenames for new decisions where the project has no
+   convention. Keep reference evidence free of implementation labels.
 
 Current guides never depend on reading design or reference records to explain
 today's code.
@@ -91,8 +92,8 @@ Check the docs as a fresh reader would.
 - **Output:** a hand-off naming the entry points, known evidence limits, and any
   user decision still needed.
 
-1. Check links, source paths/symbols, commands, status/filename consistency, and
-   index reachability.
+1. Check links, source paths, symbols, commands, filenames and index reachability.
+   Verify any decision status and progress against their respective evidence.
 
 2. **Check discovery** with scenarios grounded in the project: can an agent find
    where a relevant change belongs and what boundary not to cross, without reading

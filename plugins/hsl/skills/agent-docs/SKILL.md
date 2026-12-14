@@ -4,9 +4,10 @@ description: >-
   Organize agent-facing documentation by purpose for progressive discovery.
   Use to initialize greenfield documentation, migrate an existing documentation
   tree, install or update this project-local skill, or consult and maintain its
-  current/design/reference conventions. Audit documentation only on an explicit
-  user request, presenting evidence before edits and refining incrementally
-  through user feedback.
+  current/design/reference conventions, including architecture decision records
+  (ADRs), proposals, and implementation plans. Audit documentation only on
+  explicit user request, presenting evidence before edits and refining
+  incrementally through user feedback.
 ---
 
 Keep current application editing guidance separate from design progress and
@@ -40,10 +41,11 @@ response applies to this gate only.
 
 Start at the root `AGENTS.md` pointer with only a task in mind. Find the owner of
 a real change, its invariants, and its focused checks without entering design or
-history; separately find a governing decision, outstanding design scope, and
-reference evidence. Record each route and any misleading detour. Use scenarios
-from the actual application, and do not invent application concepts for the
-exercise. Links can all work while purpose discovery still fails.
+history. Separately find which decision governs, what is still proposed, what
+remains to implement, and the supporting evidence, where these exist.
+Record each route and any misleading detour. Use scenarios from the actual
+application, and do not invent application concepts for the exercise. Links can
+all work while purpose discovery still fails.
 
 # Workflows
 

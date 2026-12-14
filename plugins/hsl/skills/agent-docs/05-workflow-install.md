@@ -31,8 +31,8 @@ Install the complete package in one self-contained location.
    `02-workflow-initialize.md`, `03-workflow-migrate.md`, `04-workflow-audit.md`,
    and `05-workflow-install.md`. Copy actual files from the supplied skill
    package, not absolute-home symlinks. Internal guide links stay relative to the
-   skill root. References in project documentation, including `AGENTS.md`, use
-   project-root-relative targets.
+   skill root. Project Markdown links starting with `/` resolve from the project
+   root. The file-relative pointer below works from the root `AGENTS.md`.
 
 4. An earlier installation may use unnumbered names: `consultation.md`,
    `initialization.md`, `migration.md`, `audit.md`, and `installation.md`. Treat
@@ -128,6 +128,8 @@ Check the result.
    skill does not itself authorize an audit.
 
 For an upgrade, compare the local package with the intended source after applying
-approved changes. Check docs for links that still assign maintenance policy to an
-old inline root section; route them to the installed consultation guide while
-keeping unrelated repository instructions in `AGENTS.md`.
+approved changes. Flag ambiguous legacy links and decision labels for review.
+An upgrade alone leaves existing records and indexes in place. Check docs for
+links that still assign maintenance policy to an old inline root section.
+Route them to the installed consultation guide while keeping unrelated
+repository instructions in `AGENTS.md`.
